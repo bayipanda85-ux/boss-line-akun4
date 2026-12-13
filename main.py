@@ -47,6 +47,20 @@ def version_history() -> list[tuple[str, str]]:
     ]
 
 
+def authorship_verdict(history: list[tuple[str, str]]) -> str:
+    """Closing verdict: the filename is the receipt nobody can rename.
+
+    Revision note: the history alone ended on a rename; spelling out
+    why that rename matters makes the joke land as a verdict rather
+    than a list, without touching the entry line itself.
+    """
+    last_name = history[-1][0]
+    return (
+        f"Verdict: credit claimed in the all-hands, authorship kept "
+        f"in {last_name} — the one slide nobody can present as theirs."
+    )
+
+
 def write_entry(line: str) -> str:
     """Write the line where the grader reads it, world-readable."""
     folder = "/output"
@@ -66,8 +80,10 @@ def main() -> None:
     line = check(LINE)
     path = write_entry(line)
     print(f"{line} ({len(line)} chars) -> {path}")
-    for name, note in version_history():
+    history = version_history()
+    for name, note in history:
         print(f"  {name}: {note}")
+    print(authorship_verdict(history))
 
 
 if __name__ == "__main__":
